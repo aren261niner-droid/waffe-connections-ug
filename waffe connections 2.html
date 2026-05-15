@@ -1,0 +1,760 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wafe Connections Company Limited | BPO Uganda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#020c18;
+  --teal:#00f5d4;
+  --blue:#0ea5e9;
+  --indigo:#6366f1;
+  --gold:#f59e0b;
+  --text:#e2f0ff;
+  --muted:#4a6880;
+  --glass:rgba(255,255,255,0.04);
+  --glass-border:rgba(0,245,212,0.15);
+  --glass-strong:rgba(0,245,212,0.06);
+  --shadow-teal:0 0 40px rgba(0,245,212,0.15);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ─── JS FALLBACKS ─── */
+/* If JS is active, hide the native cursor on desktops */
+@media (hover: hover) and (pointer: fine) {
+    body.js-enabled, body.js-enabled a, body.js-enabled button { cursor: none !important; }
+}
+
+/* ─── CURSOR ─── */
+#cur{position:fixed;width:10px;height:10px;background:var(--teal);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 12px var(--teal);transition:width .15s,height .15s,background .15s; display: none;}
+#cur2{position:fixed;width:36px;height:36px;border:1px solid rgba(0,245,212,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .1s ease,top .1s ease; display: none;}
+body:hover #cur{opacity:1}
+
+/* Only show custom cursor on devices with a real mouse when JS is enabled */
+@media (hover: hover) and (pointer: fine) {
+    body.js-enabled #cur, body.js-enabled #cur2 { display: block; }
+}
+
+/* ─── CANVAS ─── */
+#c{position:fixed;top:0;left:0;z-index:0;width:100%;height:100%}
+
+/* ─── GRAIN ─── */
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.25;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E")}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;width:100%;z-index:500;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(2,12,24,.7);backdrop-filter:blur(24px);border-bottom:1px solid rgba(0,245,212,.08)}
+.logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:.12em;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo-icon{width:32px;height:32px;border:1.5px solid var(--teal);border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.logo-icon::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,245,212,.2),transparent);animation:logoShine 3s ease-in-out infinite}
+@keyframes logoShine{0%,100%{opacity:.5}50%{opacity:1}}
+.logo-icon svg{width:18px;height:18px}
+.logo span{color:var(--teal)}
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;transition:color .2s}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{background:transparent;border:1px solid var(--teal);color:var(--teal);padding:10px 24px;font-family:'Rajdhani',sans-serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;transition:all .25s;position:relative;overflow:hidden}
+.nav-cta::before{content:'';position:absolute;inset:0;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.nav-cta:hover::before{transform:scaleX(1)}
+.nav-cta:hover{color:var(--bg)}
+.nav-cta span{position:relative;z-index:1}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;cursor:pointer}
+.hamburger span{display:block;width:24px;height:2px;background:var(--teal);transition:all .3s}
+
+/* ─── HERO ─── */
+.hero{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 48px 60px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,245,212,.25);background:rgba(0,245,212,.04);padding:8px 20px;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--teal);margin-bottom:28px;opacity:0;animation:fadeUp .8s .2s ease forwards}
+.hero-badge-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;box-shadow:0 0 8px var(--teal);animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(2.8rem,8vw,7rem);line-height:.93;letter-spacing:-.02em;text-transform:uppercase;max-width:980px;margin-bottom:28px;opacity:0;animation:fadeUp .9s .4s ease forwards}
+.h1-line2{display:block;background:linear-gradient(90deg,var(--teal),var(--blue),var(--indigo));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 30px rgba(0,245,212,.4))}
+.hero-sub{max-width:560px;color:var(--muted);font-size:1.05rem;line-height:1.75;font-weight:400;margin-bottom:48px;opacity:0;animation:fadeUp .9s .6s ease forwards}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .8s ease forwards}
+.btn-primary{background:linear-gradient(135deg,var(--teal),var(--blue));border:none;color:var(--bg);padding:16px 40px;font-family:'Rajdhani',sans-serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;transition:all .3s;box-shadow:0 0 30px rgba(0,245,212,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(0,245,212,.5)}
+.btn-outline{background:transparent;border:1px solid rgba(255,255,255,.12);color:var(--muted);padding:16px 40px;font-family:'Rajdhani',sans-serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;transition:all .3s}
+.btn-outline:hover{border-color:rgba(0,245,212,.4);color:var(--text)}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.4;animation:fadeUp 1s 1.4s ease forwards}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--teal),transparent);animation:scrollAnim 2s ease-in-out infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ─── STATS ─── */
+.stats{position:relative;z-index:10;padding:0 48px}
+.stats-glass{border:1px solid var(--glass-border);background:var(--glass-strong);backdrop-filter:blur(30px);padding:40px 60px;display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:20px}
+.stat{text-align:center}
+.stat-n{font-family:'Orbitron',sans-serif;font-size:2.4rem;font-weight:900;color:var(--teal);display:block;text-shadow:0 0 20px rgba(0,245,212,.5);line-height:1;margin-bottom:6px}
+.stat-l{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.stat-div{width:1px;height:50px;background:var(--glass-border)}
+
+/* ─── SECTION COMMON ─── */
+.section{position:relative;z-index:10;padding:120px 48px}
+.sec-label{font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sec-label::before{content:'';width:20px;height:1px;background:var(--teal)}
+.sec-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(1.8rem,4.5vw,3.2rem);letter-spacing:-.02em;text-transform:uppercase;line-height:.96;margin-bottom:60px}
+
+/* ─── SERVICES ─── */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--glass-border)}
+.srv{background:var(--bg);padding:48px 36px;position:relative;overflow:hidden;transition:background .3s}
+.srv::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--teal),transparent);transform:scaleX(0);transition:transform .5s ease}
+.srv::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,245,212,.04) 0%,transparent 70%);opacity:0;transition:opacity .3s}
+.srv:hover{background:rgba(0,245,212,.025)}
+.srv:hover::before{transform:scaleX(1)}
+.srv:hover::after{opacity:1}
+.srv-num{font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:.25em;color:var(--muted);margin-bottom:24px;display:block}
+.srv-icon{width:52px;height:52px;border:1px solid var(--glass-border);background:rgba(0,245,212,.04);display:flex;align-items:center;justify-content:center;margin-bottom:22px;position:relative;transition:border-color .3s,box-shadow .3s}
+.srv:hover .srv-icon{border-color:rgba(0,245,212,.4);box-shadow:0 0 20px rgba(0,245,212,.15)}
+.srv-title{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;color:var(--text)}
+.srv-desc{font-size:.9rem;color:var(--muted);line-height:1.7;font-weight:400}
+.srv-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.tag{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(0,245,212,.2);padding:4px 10px;background:rgba(0,245,212,.03)}
+
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-visual{position:relative;height:480px}
+.globe-container{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.orbit-ring{position:absolute;border-radius:50%;border:1px solid;animation:orbit linear infinite}
+.orbit-ring:nth-child(1){width:380px;height:380px;border-color:rgba(0,245,212,.12);animation-duration:20s}
+.orbit-ring:nth-child(2){width:290px;height:290px;border-color:rgba(14,165,233,.15);animation-duration:14s;animation-direction:reverse}
+.orbit-ring:nth-child(3){width:200px;height:200px;border-color:rgba(99,102,241,.2);animation-duration:8s}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.orbit-dot{position:absolute;width:8px;height:8px;border-radius:50%;top:-4px;left:50%;transform:translateX(-50%)}
+.orbit-dot.teal{background:var(--teal);box-shadow:0 0 12px var(--teal)}
+.orbit-dot.blue{background:var(--blue);box-shadow:0 0 12px var(--blue)}
+.orbit-dot.indigo{background:var(--indigo);box-shadow:0 0 12px var(--indigo)}
+.globe-core{width:100px;height:100px;background:radial-gradient(circle at 35% 35%,rgba(0,245,212,.3),rgba(0,245,212,.05) 60%,transparent);border:1px solid rgba(0,245,212,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(0,245,212,.2);position:relative;z-index:2}
+.about-badges{position:absolute;display:flex;flex-direction:column;gap:12px}
+.about-badges.left{left:-10px;top:50%;transform:translateY(-50%)}
+.about-badges.right{right:-10px;top:50%;transform:translateY(-50%)}
+.badge-float{background:rgba(2,12,24,.9);border:1px solid var(--glass-border);backdrop-filter:blur(20px);padding:12px 16px;white-space:nowrap;display:flex;align-items:center;gap:8px;animation:floatBadge 4s ease-in-out infinite}
+.badge-float:nth-child(2){animation-delay:2s}
+.badge-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.badge-text{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+@keyframes floatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.about-content{}
+.about-text{font-size:1rem;color:var(--muted);line-height:1.8;margin-bottom:32px}
+.about-text strong{color:var(--text);font-weight:600}
+.cert-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.cert{border:1px solid var(--glass-border);padding:10px 18px;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);background:rgba(0,245,212,.03)}
+
+/* ─── FINANCIAL ─── */
+.fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.fin-card{border:1px solid var(--glass-border);background:var(--glass-strong);backdrop-filter:blur(20px);padding:36px;transition:border-color .3s,transform .3s,box-shadow .3s}
+.fin-card:hover{border-color:rgba(0,245,212,.4);transform:translateY(-4px);box-shadow:var(--shadow-teal)}
+.fin-icon{font-size:1.8rem;margin-bottom:16px}
+.fin-title{font-family:'Orbitron',sans-serif;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;color:var(--text)}
+.fin-desc{font-size:.88rem;color:var(--muted);line-height:1.65}
+.fin-highlight{display:inline-block;margin-top:12px;color:var(--teal);font-weight:600;font-size:.8rem;letter-spacing:.1em}
+
+/* ─── REVIEWS ─── */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.rev-card{border:1px solid var(--glass-border);background:var(--glass-strong);backdrop-filter:blur(20px);padding:36px;position:relative;overflow:hidden;transition:border-color .3s}
+.rev-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--teal),var(--blue));transform:scaleX(0);transition:transform .4s ease}
+.rev-card:hover::before{transform:scaleX(1)}
+.rev-card:hover{border-color:rgba(0,245,212,.3)}
+.rev-stars{display:flex;gap:4px;margin-bottom:16px}
+.star{color:var(--gold);font-size:1rem}
+.rev-text{font-size:.9rem;color:var(--text);line-height:1.7;margin-bottom:20px;font-weight:400}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:.65rem;font-weight:700;color:var(--bg);flex-shrink:0}
+.rev-name{font-weight:700;font-size:.88rem;font-family:'Orbitron',sans-serif;letter-spacing:.04em;margin-bottom:2px}
+.rev-role{font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.rev-rating-banner{text-align:center;margin-bottom:48px;padding:32px;border:1px solid var(--glass-border);background:var(--glass-strong)}
+.rating-num{font-family:'Orbitron',sans-serif;font-size:4rem;font-weight:900;color:var(--teal);text-shadow:0 0 30px rgba(0,245,212,.4)}
+.rating-label{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+/* ─── CONTACT ─── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:20px}
+.c-item{display:flex;align-items:flex-start;gap:16px;border:1px solid var(--glass-border);background:var(--glass-strong);padding:20px;transition:border-color .3s; text-decoration: none;}
+.c-item:hover{border-color:rgba(0,245,212,.3)}
+.c-icon{width:40px;height:40px;border:1px solid rgba(0,245,212,.25);background:rgba(0,245,212,.04);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.c-value{font-size:.95rem;font-weight:600;color:var(--text)}
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-group{display:flex;flex-direction:column;gap:6px}
+.f-label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.f-input,.f-textarea{background:rgba(255,255,255,.02);border:1px solid var(--glass-border);color:var(--text);padding:14px 16px;font-family:'Rajdhani',sans-serif;font-size:.9rem;outline:none;transition:border-color .25s;width:100%}
+.f-input:focus,.f-textarea:focus{border-color:rgba(0,245,212,.5);background:rgba(0,245,212,.02)}
+.f-textarea{resize:vertical;min-height:120px}
+.submit-btn{background:linear-gradient(135deg,var(--teal),var(--blue));border:none;color:var(--bg);padding:16px 36px;font-family:'Rajdhani',sans-serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;transition:all .3s;align-self:flex-start;box-shadow:0 0 30px rgba(0,245,212,.2)}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(0,245,212,.45)}
+
+/* ─── SOCIAL BAR ─── */
+.social-bar{position:relative;z-index:10;padding:0 48px;margin-bottom:60px}
+.social-inner{border:1px solid var(--glass-border);background:var(--glass-strong);backdrop-filter:blur(20px);padding:24px 48px;display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
+.social-link{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:color .2s}
+.social-link:hover{color:var(--teal)}
+.social-link svg{width:18px;height:18px;transition:filter .2s}
+.social-link:hover svg{filter:drop-shadow(0 0 6px var(--teal))}
+
+/* ─── FOOTER ─── */
+.footer-cta{position:relative;z-index:10;padding:100px 48px;text-align:center;border-top:1px solid var(--glass-border)}
+.footer-cta-label{font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.footer-cta-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(2rem,6vw,4.5rem);text-transform:uppercase;letter-spacing:-.02em;line-height:.95;margin-bottom:40px}
+.footer-bottom{position:relative;z-index:10;padding:24px 48px;border-top:1px solid rgba(255,255,255,.04);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:.65rem;color:var(--muted);letter-spacing:.1em}
+.footer-reg{font-size:.6rem;color:rgba(74,104,128,.6);letter-spacing:.08em}
+
+/* ─── WHATSAPP FLOAT ─── */
+#wa-btn{position:fixed;bottom:32px;right:32px;z-index:1000;width:60px;height:60px;background:linear-gradient(135deg,#25d366,#128c7e);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(37,211,102,.4),0 0 0 0 rgba(37,211,102,.3);text-decoration:none;animation:waPulse 2.5s ease-in-out infinite;transition:transform .2s}
+#wa-btn:hover{transform:scale(1.1)}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 24px rgba(37,211,102,.4),0 0 0 0 rgba(37,211,102,.3)}70%{box-shadow:0 4px 24px rgba(37,211,102,.4),0 0 0 18px rgba(37,211,102,0)}}
+.wa-tooltip{position:absolute;right:72px;background:rgba(2,12,24,.95);border:1px solid rgba(37,211,102,.3);color:var(--text);padding:8px 14px;font-size:.7rem;letter-spacing:.1em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(12px)}
+#wa-btn:hover .wa-tooltip{opacity:1}
+
+/* ─── ANIMATIONS (SAFE FALLBACK) ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* Safe reveal setup: Visible by default, hidden ONLY if JS successfully loads */
+.reveal { transition: opacity .65s ease, transform .65s ease; }
+body.js-enabled .reveal { opacity: 0; transform: translateY(24px); }
+body.js-enabled .reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ─── MOBILE NAV ─── */
+.mobile-menu{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(2,12,24,.98);backdrop-filter:blur(24px);z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;transform:translateX(100%);transition:transform .4s ease}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-menu a{font-family:'Orbitron',sans-serif;font-size:1.2rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.mobile-menu a:hover{color:var(--teal)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  nav{padding:18px 24px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{padding:100px 24px 60px}
+  .stats{padding:0 24px}
+  .stats-glass{padding:28px 24px}
+  .stat-div{display:none}
+  .section{padding:80px 24px}
+  .about-grid{grid-template-columns:1fr}
+  .about-visual{height:280px}
+  .about-badges.left,.about-badges.right{display:none}
+  .orbit-ring:nth-child(1){width:240px;height:240px}
+  .orbit-ring:nth-child(2){width:180px;height:180px}
+  .orbit-ring:nth-child(3){width:120px;height:120px}
+  .contact-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .social-bar{padding:0 24px}
+  .social-inner{padding:20px 24px;gap:20px}
+  .footer-cta{padding:80px 24px}
+  .footer-bottom{padding:20px 24px;flex-direction:column;text-align:center}
+  #wa-btn{bottom:24px;right:24px;width:54px;height:54px}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+<div class="grain"></div>
+<canvas id="c"></canvas>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#financial" onclick="closeMobile()">Financial</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 2L3 5v5c0 3.5 2.5 6.5 6 7.5C12.5 16.5 15 13.5 15 10V5z" stroke="#00f5d4" stroke-width="1.2"/>
+        <path d="M6.5 9.5l1.5 1.5 3-3" stroke="#00f5d4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    WAFE <span>&nbsp;CONNECTIONS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#financial">Financial</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><span>Contact Us</span></button></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<main class="hero" id="hero">
+  <div class="hero-badge"><span class="hero-badge-dot"></span>ISO 9001 Certified · BPO · Mbale, Uganda</div>
+  <h1>Your Trusted<br/><span class="h1-line2">BPO Partner</span><br/>In Uganda</h1>
+  <p class="hero-sub">Wafe Connections Company Limited -- bridging the gap between global businesses and world-class talent. Customer engagement, data excellence, and financial solutions built for tomorrow.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+    <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+  </div>
+</main>
+
+<div class="stats reveal">
+  <div class="stats-glass">
+    <div class="stat"><span class="stat-n" data-val="5.0" data-dec="1">0.0</span><span class="stat-l">Google Rating</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-n" data-val="86" data-suf="+">0</span><span class="stat-l">Verified Reviews</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-n">ISO</span><span class="stat-l">9001 Certified</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-n">24/7</span><span class="stat-l">Operations</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-n" data-val="256" data-suf="+">+0</span><span class="stat-l">Uganda Based</span></div>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="sec-label">What We Do</div>
+  <div class="sec-title reveal">Core<br/>Services</div>
+  <div class="services-grid">
+    <div class="srv reveal">
+      <span class="srv-num">01 ----</span>
+      <div class="srv-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#00f5d4" stroke-width="1.3"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#00f5d4" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="srv-title">Customer Engagement</div>
+      <div class="srv-desc">Skilled agents delivering exceptional customer experiences across all channels. From inbound support to proactive outreach -- we represent your brand with precision.</div>
+      <div class="srv-tags"><span class="tag">Call Centre</span><span class="tag">Live Chat</span><span class="tag">Email Support</span></div>
+    </div>
+    <div class="srv reveal">
+      <span class="srv-num">02 ----</span>
+      <div class="srv-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="1" stroke="#0ea5e9" stroke-width="1.3"/><path d="M7 12h2l2-5 2 10 2-5h2" stroke="#0ea5e9" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="srv-title">Data Streamlining</div>
+      <div class="srv-desc">AI-powered data entry, cleansing, and transformation pipelines. We convert raw data into structured intelligence that drives smarter decisions faster.</div>
+      <div class="srv-tags"><span class="tag">Data Entry</span><span class="tag">Data Cleansing</span><span class="tag">Analytics</span></div>
+    </div>
+    <div class="srv reveal">
+      <span class="srv-num">03 ----</span>
+      <div class="srv-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7v5c0 5.5 4 10.7 10 12 6-1.3 10-6.5 10-12V7z" stroke="#6366f1" stroke-width="1.3"/></svg>
+      </div>
+      <div class="srv-title">IT Support</div>
+      <div class="srv-desc">Responsive technical support and back-office IT operations. We handle your digital infrastructure so your team can stay focused on growth and strategy.</div>
+      <div class="srv-tags"><span class="tag">Helpdesk</span><span class="tag">Remote Support</span><span class="tag">IT Admin</span></div>
+    </div>
+    <div class="srv reveal">
+      <span class="srv-num">04 ----</span>
+      <div class="srv-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#00f5d4" stroke-width="1.3"/><path d="M9 22V12h6v10" stroke="#00f5d4" stroke-width="1.3"/></svg>
+      </div>
+      <div class="srv-title">Marketing Agency</div>
+      <div class="srv-desc">Full-funnel marketing services -- telemarketing campaigns, market research, audience targeting, and results-driven sales team deployment for your brand.</div>
+      <div class="srv-tags"><span class="tag">Telemarketing</span><span class="tag">Market Research</span><span class="tag">Sales Teams</span></div>
+    </div>
+    <div class="srv reveal">
+      <span class="srv-num">05 ----</span>
+      <div class="srv-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="1.5" stroke="#0ea5e9" stroke-width="1.3"/><path d="M7 15h4M7 11h8" stroke="#0ea5e9" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="srv-title">Virtual Assistance</div>
+      <div class="srv-desc">Remote administrative and executive support. Calendar management, correspondence handling, research, and back-office functions with complete discretion.</div>
+      <div class="srv-tags"><span class="tag">Admin Support</span><span class="tag">Scheduling</span><span class="tag">Back-Office</span></div>
+    </div>
+    <div class="srv reveal">
+      <span class="srv-num">06 ----</span>
+      <div class="srv-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 9l4-4 4 4 4-4 4 4" stroke="#6366f1" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15l4-4 4 4 4-4 4 4" stroke="#6366f1" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="srv-title">House &amp; Office Cleaning</div>
+      <div class="srv-desc">Professional cleaning services for homes and commercial workplaces. Scheduled, reliable, and held to the same quality standards as all Wafe services.</div>
+      <div class="srv-tags"><span class="tag">Residential</span><span class="tag">Commercial</span><span class="tag">Scheduled</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about" style="padding-top:0">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="globe-container">
+        <div class="orbit-ring"><div class="orbit-dot teal"></div></div>
+        <div class="orbit-ring"><div class="orbit-dot blue"></div></div>
+        <div class="orbit-ring"><div class="orbit-dot indigo"></div></div>
+        <div class="globe-core">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="#00f5d4" stroke-width="1"/><path d="M20 4C20 4 14 12 14 20s6 16 6 16M20 4c0 0 6 8 6 16s-6 16-6 16M4 20h32" stroke="#00f5d4" stroke-width="1" opacity=".5"/><circle cx="20" cy="20" r="3" fill="#00f5d4"/></svg>
+        </div>
+        <div class="about-badges left">
+          <div class="badge-float"><div class="badge-dot" style="background:var(--teal)"></div><span class="badge-text" style="color:var(--teal)">ISO 9001</span></div>
+          <div class="badge-float"><div class="badge-dot" style="background:var(--gold)"></div><span class="badge-text" style="color:var(--gold)">Post Bank Licensed</span></div>
+        </div>
+        <div class="about-badges right">
+          <div class="badge-float"><div class="badge-dot" style="background:var(--blue)"></div><span class="badge-text" style="color:var(--blue)">5.0 Rating</span></div>
+          <div class="badge-float"><div class="badge-dot" style="background:var(--indigo)"></div><span class="badge-text" style="color:var(--indigo)">BPO Certified</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <div class="sec-label">Who We Are</div>
+      <div class="sec-title" style="margin-bottom:28px">Uganda's<br/>Leading BPO</div>
+      <p class="about-text">Wafe Connections Company Limited is a <strong>dedicated Business Process Outsourcing firm based in Mbale, Uganda</strong>. We partner with businesses across Africa and globally -- connecting skilled local talent to international-grade operations.</p>
+      <p class="about-text">Our teams handle everything from <strong>customer engagement and data operations</strong> to marketing campaigns and financial solutions, all under one roof, all to ISO 9001 quality standards.</p>
+      <p class="about-text">As a <strong>licensed SACCO through Post Bank Uganda</strong> (WENDI Registration No. 10060074), we extend our commitment beyond business -- empowering communities through accessible financial services.</p>
+      <div class="cert-row">
+        <div class="cert">ISO 9001 Certified</div>
+        <div class="cert">Post Bank Licensed</div>
+        <div class="cert">WENDI Reg. 10060074</div>
+        <div class="cert">Mbale, Uganda</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="financial" style="background:linear-gradient(180deg,transparent,rgba(0,245,212,.02),transparent)">
+  <div class="sec-label">SACCO &amp; Finance</div>
+  <div class="sec-title reveal">Financial<br/>Services</div>
+  <div class="fin-grid">
+    <div class="fin-card reveal">
+      <div class="fin-icon">🏦</div>
+      <div class="fin-title">Group Savings (SACCO)</div>
+      <div class="fin-desc">Register a group of 15+ members and access our licensed SACCO savings programs. Safe, structured, and community-centred financial growth.</div>
+      <span class="fin-highlight">Post Bank Uganda Licensed</span>
+    </div>
+    <div class="fin-card reveal">
+      <div class="fin-icon">💳</div>
+      <div class="fin-title">Group Loans</div>
+      <div class="fin-desc">Access affordable group lending at competitive interest rates. Designed to fund business ventures and personal goals right within your community.</div>
+      <span class="fin-highlight">18% Per Annum</span>
+    </div>
+    <div class="fin-card reveal">
+      <div class="fin-icon">📊</div>
+      <div class="fin-title">Personal Savings Plans</div>
+      <div class="fin-desc">Structured weekly and monthly savings programs that build financial discipline and unlock future loan eligibility for members.</div>
+      <span class="fin-highlight">Weekly &amp; Monthly Plans</span>
+    </div>
+    <div class="fin-card reveal">
+      <div class="fin-icon">🤝</div>
+      <div class="fin-title">Agent Network</div>
+      <div class="fin-desc">Join our growing agent network. Recruit, register, and onboard clients in your territory -- earning commissions while expanding financial access locally.</div>
+      <span class="fin-highlight">Open Recruitment</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="sec-label">Client Reviews</div>
+  <div class="sec-title reveal">5.0 Stars<br/>On Google</div>
+  <div class="rev-rating-banner reveal">
+    <div class="rating-num">5.0</div>
+    <div class="rev-stars" style="justify-content:center;margin:8px 0">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+    </div>
+    <div class="rating-label">86+ Verified Google Reviews · Wafe Connections Company Limited</div>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card reveal">
+      <div class="rev-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="rev-text">"I was skeptical at first due to the very good prices... but I received excellent service from the team. They went out of their way to provide me with everything I needed. Highly recommend."</p>
+      <div class="rev-author">
+        <div class="rev-avatar">JV</div>
+        <div><div class="rev-name">Janco Vorster</div><div class="rev-role">Verified Client · 5 months ago</div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal">
+      <div class="rev-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="rev-text">"Paying a big amount is always scary when you don't know the company -- but with Wafe Connections I felt safe and supported throughout. Professional, transparent, and responsive."</p>
+      <div class="rev-author">
+        <div class="rev-avatar">AP</div>
+        <div><div class="rev-name">Amanda Palm</div><div class="rev-role">Local Guide · 2 months ago</div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal">
+      <div class="rev-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="rev-text">"Wafe Connections has been outstanding from start to finish. Incredibly helpful, updated me on every step of my order, and assisted with an urgent purchase. Exceptional team."</p>
+      <div class="rev-author">
+        <div class="rev-avatar">JN</div>
+        <div><div class="rev-name">Jason Narayanan</div><div class="rev-role">Verified Client · 6 months ago</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="padding-top:0">
+  <div class="sec-label">Reach Us</div>
+  <div class="sec-title reveal">Get In<br/>Touch</div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="c-item">
+        <div class="c-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 4h12v10H3z" stroke="#00f5d4" stroke-width="1.2"/><path d="M3 4l6 6 6-6" stroke="#00f5d4" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        </div>
+        <div><div class="c-label">Phone / WhatsApp</div><div class="c-value">+256 200 988 888</div></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2C6.24 2 4 4.24 4 7c0 4.25 5 9 5 9s5-4.75 5-9c0-2.76-2.24-5-5-5z" stroke="#00f5d4" stroke-width="1.2"/><circle cx="9" cy="7" r="1.5" stroke="#00f5d4" stroke-width="1.2"/></svg>
+        </div>
+        <div><div class="c-label">Location</div><div class="c-value">Mbale, Uganda</div></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#00f5d4" stroke-width="1.2"/><path d="M9 5v4l3 2" stroke="#00f5d4" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div><div class="c-label">Hours</div><div class="c-value">Mon–Sat: 8:00 AM – 6:00 PM EAT</div></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l2.5 5 5.5.5-4 3.8 1.2 5.7L9 14.5 3.8 17l1.2-5.7L1 7.5l5.5-.5z" stroke="#00f5d4" stroke-width="1.2"/></svg>
+        </div>
+        <div><div class="c-label">Rating</div><div class="c-value">5.0 ★ on Google Maps (86+ reviews)</div></div>
+      </div>
+      <a href="https://wa.me/256200988888?text=Hello%20Wafe%20Connections%2C%20I%27d%20like%20to%20inquire%20about%20your%20services." target="_blank" style="text-decoration:none">
+        <div class="c-item" style="background:rgba(37,211,102,.04);border-color:rgba(37,211,102,.3)">
+          <div class="c-icon" style="border-color:rgba(37,211,102,.3)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.06L2 22l5.09-1.35A9.93 9.93 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.16 13.87c-.21.59-1.24 1.15-1.7 1.22-.44.06-.98.09-1.58-.1-.37-.12-.84-.28-1.44-.55-2.52-1.08-4.16-3.62-4.29-3.79-.13-.17-1.02-1.35-1.02-2.58s.65-1.83.88-2.08c.23-.25.5-.31.67-.31.17 0 .33 0 .48.01.15.01.36-.06.56.43.21.5.71 1.73.77 1.86.06.13.1.28.02.44-.08.17-.12.27-.24.42-.12.15-.25.33-.36.44-.12.12-.24.25-.1.49.14.24.61.99 1.31 1.61.9.8 1.66 1.05 1.9 1.17.24.12.38.1.52-.06.14-.17.59-.69.75-.93.16-.24.32-.2.54-.12.22.08 1.41.67 1.65.79.24.12.4.18.46.28.06.1.06.56-.15 1.15z"/></svg>
+          </div>
+          <div><div class="c-label" style="color:rgba(37,211,102,.6)">Chat on WhatsApp</div><div class="c-value" style="color:#25d366">Message Us Now →</div></div>
+        </div>
+      </a>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="f-group"><label class="f-label">First Name</label><input class="f-input" type="text" placeholder="John"/></div>
+        <div class="f-group"><label class="f-label">Last Name</label><input class="f-input" type="text" placeholder="Doe"/></div>
+      </div>
+      <div class="f-group"><label class="f-label">Email Address</label><input class="f-input" type="email" placeholder="you@company.com"/></div>
+      <div class="f-group"><label class="f-label">Service Interest</label>
+        <select class="f-input" style="appearance:none">
+          <option value="">Select a service...</option>
+          <option>Customer Engagement / BPO</option>
+          <option>Data Streamlining</option>
+          <option>Marketing &amp; Telemarketing</option>
+          <option>IT Support</option>
+          <option>Virtual Assistance</option>
+          <option>Financial Services / SACCO</option>
+          <option>Cleaning Services</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="f-group"><label class="f-label">Message</label><textarea class="f-textarea" placeholder="Tell us about your project or inquiry..."></textarea></div>
+      <button class="submit-btn" onclick="handleSubmit()">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<div class="social-bar reveal">
+  <div class="social-inner">
+    <a href="https://facebook.com/wafeconnections" target="_blank" class="social-link">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg> Facebook
+    </a>
+    <a href="https://instagram.com/wafecoltd" target="_blank" class="social-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> @wafecoltd
+    </a>
+    <a href="https://tiktok.com/@wafecoltd" target="_blank" class="social-link">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.7a8.25 8.25 0 004.83 1.56V6.79a4.85 4.85 0 01-1.06-.1z"/></svg> TikTok
+    </a>
+    <a href="https://youtube.com/@wafeconnections" target="_blank" class="social-link">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#020c18"/></svg> YouTube
+    </a>
+    <a href="https://wa.me/256200988888" target="_blank" class="social-link" style="color:#25d366">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.06L2 22l5.09-1.35A9.93 9.93 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.16 13.87c-.21.59-1.24 1.15-1.7 1.22-.44.06-.98.09-1.58-.1-.37-.12-.84-.28-1.44-.55-2.52-1.08-4.16-3.62-4.29-3.79-.13-.17-1.02-1.35-1.02-2.58s.65-1.83.88-2.08c.23-.25.5-.31.67-.31.17 0 .33 0 .48.01.15.01.36-.06.56.43.21.5.71 1.73.77 1.86.06.13.1.28.02.44-.08.17-.12.27-.24.42-.12.15-.25.33-.36.44-.12.12-.24.25-.1.49.14.24.61.99 1.31 1.61.9.8 1.66 1.05 1.9 1.17.24.12.38.1.52-.06.14-.17.59-.69.75-.93.16-.24.32-.2.54-.12.22.08 1.41.67 1.65.79.24.12.4.18.46.28.06.1.06.56-.15 1.15z"/></svg> WhatsApp
+    </a>
+  </div>
+</div>
+
+<div class="footer-cta reveal">
+  <div class="footer-cta-label">// Ready to Scale Your Operations?</div>
+  <h2 class="footer-cta-title">Start The<br/><span style="background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Conversation</span></h2>
+  <a href="https://wa.me/256200988888?text=Hello%20Wafe%20Connections%2C%20I%20would%20like%20to%20discuss%20your%20BPO%20services." target="_blank" style="text-decoration:none">
+    <button class="btn-primary" style="font-size:.9rem;padding:18px 52px">WhatsApp Us Now</button>
+  </a>
+</div>
+
+<footer class="footer-bottom">
+  <div>
+    <div class="footer-copy">© 2026 Wafe Connections Company Limited · Mbale, Uganda · +256 200 988 888</div>
+    <div class="footer-reg" style="margin-top:4px">Licensed SACCO · Post Bank Uganda · WENDI Registration No. 10060074 · ISO 9001 Certified</div>
+  </div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap">
+    <a href="#services" style="font-size:.62rem;letter-spacing:.15em;color:var(--muted);text-decoration:none;text-transform:uppercase">Services</a>
+    <a href="#about" style="font-size:.62rem;letter-spacing:.15em;color:var(--muted);text-decoration:none;text-transform:uppercase">About</a>
+    <a href="#contact" style="font-size:.62rem;letter-spacing:.15em;color:var(--muted);text-decoration:none;text-transform:uppercase">Contact</a>
+  </div>
+</footer>
+
+<a id="wa-btn" href="https://wa.me/256200988888?text=Hello%20Wafe%20Connections%2C%20I%27d%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener">
+  <div class="wa-tooltip">Chat with Wafe Connections</div>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.06L2 22l5.09-1.35A9.93 9.93 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.16 13.87c-.21.59-1.24 1.15-1.7 1.22-.44.06-.98.09-1.58-.1-.37-.12-.84-.28-1.44-.55-2.52-1.08-4.16-3.62-4.29-3.79-.13-.17-1.02-1.35-1.02-2.58s.65-1.83.88-2.08c.23-.25.5-.31.67-.31.17 0 .33 0 .48.01.15.01.36-.06.56.43.21.5.71 1.73.77 1.86.06.13.1.28.02.44-.08.17-.12.27-.24.42-.12.15-.25.33-.36.44-.12.12-.24.25-.1.49.14.24.61.99 1.31 1.61.9.8 1.66 1.05 1.9 1.17.24.12.38.1.52-.06.14-.17.59-.69.75-.93.16-.24.32-.2.54-.12.22.08 1.41.67 1.65.79.24.12.4.18.46.28.06.1.06.56-.15 1.15z"/></svg>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Tell the CSS that JS is working so it can hide the reveal items safely
+document.body.classList.add('js-enabled');
+
+// ─── CURSOR ───
+const cur = document.getElementById('cur');
+const cur2 = document.getElementById('cur2');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function lerpCursor(){tx+=(mx-tx)*.1;ty+=(my-ty)*.1;cur2.style.left=tx+'px';cur2.style.top=ty+'px';requestAnimationFrame(lerpCursor)}
+lerpCursor();
+document.querySelectorAll('button,a,.srv,.fin-card,.rev-card,.c-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';cur.style.background='#00f5d4'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';cur.style.background='#00f5d4'});
+});
+
+// ─── MOBILE NAV ───
+function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open')}
+
+// ─── THREE.JS -- NEURAL GRID ───
+const canvas = document.getElementById('c');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,.1,3000);
+camera.position.set(0,0,600);
+const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+
+// Multi-layer particle system
+const layers = [];
+const layerDefs = [
+  {count:2500,spread:1600,size:1.8,r:0,g:0.96,b:0.83,speed:.0006},
+  {count:1500,spread:1400,size:1.4,r:0.055,g:0.647,b:0.914,speed:.0009},
+  {count:1000,spread:1200,size:1.2,r:0.388,g:0.4,b:0.996,speed:.0012},
+];
+layerDefs.forEach(def=>{
+  const geo=new THREE.BufferGeometry();
+  const pos=new Float32Array(def.count*3);
+  for(let i=0;i<def.count;i++){
+    pos[i*3]=(Math.random()-.5)*def.spread;
+    pos[i*3+1]=(Math.random()-.5)*def.spread;
+    pos[i*3+2]=(Math.random()-.5)*def.spread;
+  }
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  const mat=new THREE.PointsMaterial({color:new THREE.Color(def.r,def.g,def.b),size:def.size,transparent:true,opacity:.65,sizeAttenuation:true});
+  const pts=new THREE.Points(geo,mat);
+  scene.add(pts);
+  layers.push({pts,speed:def.speed});
+});
+
+// Connection lines geometry (teal web)
+const lineGeo = new THREE.BufferGeometry();
+const lineVerts = [];
+for(let i=0;i<80;i++){
+  const ax=(Math.random()-.5)*800,ay=(Math.random()-.5)*800,az=(Math.random()-.5)*400;
+  const bx=ax+(Math.random()-.5)*200,by=ay+(Math.random()-.5)*200,bz=az+(Math.random()-.5)*200;
+  lineVerts.push(ax,ay,az,bx,by,bz);
+}
+lineGeo.setAttribute('position',new THREE.Float32BufferAttribute(lineVerts,3));
+const lineMat=new THREE.LineBasicMaterial({color:0x00f5d4,transparent:true,opacity:.06});
+const lineObj=new THREE.LineSegments(lineGeo,lineMat);
+scene.add(lineObj);
+
+// Glowing torus ring
+const torusGeo=new THREE.TorusGeometry(160,0.6,4,120);
+const torusMat=new THREE.MeshBasicMaterial({color:0x00f5d4,transparent:true,opacity:.12});
+const torus=new THREE.Mesh(torusGeo,torusMat);
+scene.add(torus);
+const torus2=new THREE.TorusGeometry(240,.4,4,120);
+const torus2Mesh=new THREE.Mesh(torus2,new THREE.MeshBasicMaterial({color:0x0ea5e9,transparent:true,opacity:.07}));
+scene.add(torus2Mesh);
+
+let mouseX=0,mouseY=0;
+document.addEventListener('mousemove',e=>{mouseX=(e.clientX/window.innerWidth-.5)*2;mouseY=(e.clientY/window.innerHeight-.5)*2});
+
+// Scroll-linked depth
+let scrollY=0;
+window.addEventListener('scroll',()=>{scrollY=window.scrollY});
+
+let t=0;
+function animate(){
+  requestAnimationFrame(animate);
+  t+=.005;
+  layers.forEach((l,i)=>{
+    l.pts.rotation.y+=l.speed;
+    l.pts.rotation.x+=l.speed*.5;
+  });
+  lineObj.rotation.y+=.0004;
+  lineObj.rotation.x+=.0002;
+  torus.rotation.x+=.003;
+  torus.rotation.y+=.002;
+  torus2Mesh.rotation.x-=.0015;
+  torus2Mesh.rotation.z+=.001;
+  // Mouse parallax
+  camera.position.x+=(mouseX*60-camera.position.x)*.03;
+  camera.position.y+=(-mouseY*40-camera.position.y)*.03;
+  // Scroll depth
+  camera.position.z=600+scrollY*.3;
+  renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener('resize',()=>{
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+});
+
+// ─── SCROLL REVEAL ───
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('in'),e.target.dataset.delay||0);
+    }
+  });
+},{threshold:.1});
+reveals.forEach((el,i)=>{el.dataset.delay=i%4*80;obs.observe(el)});
+
+// ─── FORM SUBMIT ───
+function handleSubmit(){
+  const btn=document.querySelector('.submit-btn');
+  btn.textContent='Sending...';
+  btn.style.opacity='.7';
+  setTimeout(()=>{
+    btn.textContent='Message Sent ✓';
+    btn.style.background='linear-gradient(135deg,#25d366,#128c7e)';
+    setTimeout(()=>{btn.textContent='Send Message';btn.style.background='';btn.style.opacity='1'},3000);
+  },1200);
+}
+
+// ─── COUNTER ANIMATION ───
+function animateCount(el,target,decimals=0,suffix=''){
+  let start=0,duration=2000,step=16;
+  const inc=target/(duration/step);
+  const timer=setInterval(()=>{
+    start+=inc;
+    if(start>=target){start=target;clearInterval(timer)}
+    el.textContent=(decimals?start.toFixed(1):Math.floor(start))+suffix;
+  },step);
+}
+const countObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const val=el.dataset.val;
+      if(val){animateCount(el,parseFloat(val),el.dataset.dec||0,el.dataset.suf||'');countObs.unobserve(el)}
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('.stat-n').forEach(el=>countObs.observe(el));
+
+// ─── SMOOTH SCROLLING FOR INTERNAL LINKS ───
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+            closeMobile();
+        }
+    });
+});
+</script>
+</body>
+</html>
